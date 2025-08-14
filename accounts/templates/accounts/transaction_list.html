@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>История транзакций</h1>
+<table class="table table-sm">
+  <thead><tr><th>Дата</th><th>Описание</th><th>Сумма</th><th>Дебет</th><th>Кредит</th></tr></thead>
+  <tbody>
+    {% for t in transactions %}
+    <tr>
+      <td>{{ t.date }}</td>
+      <td>{{ t.description }}</td>
+      <td>{{ t.amount }}</td>
+      <td>{{ t.debit_account }}</td>
+      <td>{{ t.credit_account }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

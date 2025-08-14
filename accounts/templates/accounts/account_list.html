@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Счета</h1>
+<table class="table table-striped">
+  <thead><tr><th>Номер</th><th>Название</th><th>Тип</th><th>Группа</th><th>Баланс</th></tr></thead>
+  <tbody>
+    {% for a in accounts %}
+    <tr>
+      <td>{{ a.number }}</td>
+      <td>{{ a.name }}</td>
+      <td>{{ a.get_type_display }}</td>
+      <td>{{ a.group.name }}</td>
+      <td>{{ a.balance }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
